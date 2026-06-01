@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>大模型应用开发刷题</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧠</text></svg>">
+</head>
+<body>
+    <div id="app">
+        <!-- Home View -->
+        <div id="home-view" class="view active">
+            <header class="home-header">
+                <h1 class="site-title">🧠 大模型应用开发</h1>
+                <p class="site-subtitle">LLM Application Development Quiz</p>
+                <div class="stats-bar">
+                    <div class="stat-item">
+                        <span class="stat-num" id="total-questions">0</span>
+                        <span class="stat-label">题目总数</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-num" id="completed-count">0</span>
+                        <span class="stat-label">已完成</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-num" id="accuracy-rate">-</span>
+                        <span class="stat-label">正确率</span>
+                    </div>
+                </div>
+            </header>
+
+            <div class="topic-grid" id="topic-grid">
+                <!-- Topics will be rendered by JS -->
+            </div>
+
+            <div class="home-actions">
+                <button class="btn btn-random" onclick="startRandomQuiz()">
+                    🎲 随机刷题
+                </button>
+                <button class="btn btn-wrong" onclick="startWrongReview()">
+                    📝 错题回顾
+                </button>
+                <button class="btn btn-reset" onclick="resetProgress()">
+                    🗑️ 重置进度
+                </button>
+            </div>
+        </div>
+
+        <!-- Quiz View -->
+        <div id="quiz-view" class="view">
+            <header class="quiz-header">
+                <button class="btn-back" onclick="goHome()">
+                    ← 返回
+                </button>
+                <div class="quiz-title" id="quiz-title">提示词链</div>
+                <div class="quiz-progress-text" id="quiz-progress-text">1/30</div>
+            </header>
+
+            <div class="progress-bar-container">
+                <div class="progress-bar" id="progress-bar"></div>
+            </div>
+
+            <div class="question-card" id="question-card">
+                <!-- Question content rendered by JS -->
+            </div>
+
+            <div class="quiz-nav">
+                <button class="btn btn-nav" id="btn-prev" onclick="prevQuestion()">
+                    ← 上一题
+                </button>
+                <button class="btn btn-nav" id="btn-next" onclick="nextQuestion()">
+                    下一题 →
+                </button>
+            </div>
+        </div>
+
+        <!-- Result View -->
+        <div id="result-view" class="view">
+            <header class="result-header">
+                <h2>📊 练习结果</h2>
+            </header>
+
+            <div class="result-card" id="result-card">
+                <!-- Result content rendered by JS -->
+            </div>
+
+            <div class="result-actions">
+                <button class="btn btn-primary" onclick="goHome()">
+                    🏠 返回首页
+                </button>
+                <button class="btn btn-secondary" id="btn-retry" onclick="retryQuiz()">
+                    🔄 再做一次
+                </button>
+                <button class="btn btn-secondary" id="btn-review-wrong" onclick="reviewWrongAnswers()">
+                    📝 查看错题
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/data.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
